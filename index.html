@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Премиальное приглашение на свадьбу Сергея и Бек-Айым. 15 августа 2026, Бишкек, ресторан Тополёк. Взрослое мероприятие 18+.">
+    <meta name="theme-color" content="#FDF8F2">
+    <meta property="og:title" content="Сергей & Бек-Айым | Свадебное приглашение">
+    <meta property="og:description" content="15 августа 2026. Ресторан Тополёк, Бишкек. Приглашаем разделить с нами этот особенный день.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23B07D62'/%3E%3Ctext x='50' y='70' text-anchor='middle' fill='white' font-size='48' font-family='serif'%3E S%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23B07D62'/%3E%3Ctext x='50' y='70' text-anchor='middle' fill='white' font-size='48' font-family='serif'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FDF8F2;
+            --bg-card: #FFFFFF;
+            --accent: #B07D62;
+            --accent-light: #D8BAA8;
+            --accent-gold: #D4AF37;
+            --text-primary: #2C2520;
+            --text-secondary: #6B5343;
+            --border-light: #F0E3DA;
+            --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --radius-card: 28px;
+            --radius-circle: 60px;
+            --transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            --transition-fast: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ===== SECTION SPACING ===== */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 1024px) {
+            section {
+                padding: 90px 0;
+            }
+            .container {
+                padding: 0 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '✦';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -40px;
+            font-size: 1.5rem;
+            color: var(--accent);
+            opacity: 0;
+            animation: starFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes starFloat {
+            0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0px); }
+            50% { opacity: 0.8; transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 45px;
+            }
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 1rem;
+            opacity: 0;
+            animation: floatHeart 8s ease-in-out infinite;
+            color: var(--accent-light);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid var(--accent);
+            padding: 14px 38px;
+            border-radius: var(--radius-circle);
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(176, 125, 98, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary::before {
+            background: #9A6A52;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(176,125,98,0.03) 0%, transparent 60%);
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 860px;
+            z-index: 2;
+            animation: heroGlow 3s ease-out;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .hero-icon {
+            font-size: 2.4rem;
+            color: var(--accent);
+            margin-bottom: 32px;
+            letter-spacing: 12px;
+            animation: iconSpin 20s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-names {
+            font-size: clamp(3rem, 10vw, 5.8rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.15;
+            margin-bottom: 24px;
+            animation: textReveal 1.2s ease-out;
+        }
+
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== COUNTDOWN ===== */
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-card {
+            background: var(--bg-card);
+            padding: 28px 24px;
+            min-width: 115px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            animation: cardFloat 3s ease-in-out infinite;
+            animation-delay: calc(var(--i, 0) * 0.2s);
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .countdown-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-light);
+        }
+
+        .countdown-number {
+            font-size: 3.5rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            line-height: 1;
+            animation: numberPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { text-shadow: 0 0 0px rgba(176,125,98,0); }
+            50% { text-shadow: 0 0 8px rgba(176,125,98,0.3); }
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 32px 28px;
+            width: 270px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .timeline-item:hover::before {
+            left: 100%;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 48px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 40px 32px;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: slideInLeft 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-card:nth-child(2) {
+            animation-name: slideInRight;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== DRESS CODE ===== */
+        .dress-card {
+            max-width: 560px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 48px 40px;
+            border-radius: var(--radius-card);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); }
+            50% { box-shadow: 0 8px 32px rgba(176, 125, 98, 0.12); }
+        }
+
+        .dress-palette {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 32px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .color-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 3px solid white;
+            transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            cursor: pointer;
+            animation: circlePop 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes circlePop {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .color-circle:nth-child(1) { animation-delay: 0.1s; }
+        .color-circle:nth-child(2) { animation-delay: 0.2s; }
+        .color-circle:nth-child(3) { animation-delay: 0.3s; }
+        .color-circle:nth-child(4) { animation-delay: 0.4s; }
+        .color-circle:nth-child(5) { animation-delay: 0.5s; }
+
+        .color-circle:hover {
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ===== RSVP ===== */
+        .rsvp-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin: 48px auto 0;
+            max-width: 700px;
+        }
+
+        .rsvp-card {
+            flex: 1;
+            min-width: 250px;
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to top, rgba(176,125,98,0.05), transparent);
+            transition: height 0.4s ease;
+        }
+
+        .rsvp-card:hover::after {
+            height: 100%;
+        }
+
+        .rsvp-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-light);
+        }
+
+        .rsvp-icon {
+            font-size: 3.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .rsvp-card:hover .rsvp-icon {
+            transform: scale(1.1);
+            color: var(--accent-gold);
+        }
+
+        .no-kids-notice {
+            background: linear-gradient(135deg, #FEF8F2, #FDF2E8);
+            border-radius: 24px;
+            padding: 18px 24px;
+            margin: 0 auto 40px;
+            max-width: 550px;
+            text-align: center;
+            border-left: 4px solid var(--accent);
+            animation: shakeWarning 2s ease-in-out infinite;
+        }
+
+        @keyframes shakeWarning {
+            0%, 100% { transform: translateX(0); }
+            95%, 100% { transform: translateX(0); }
+            98% { transform: translateX(-2px); }
+            99% { transform: translateX(2px); }
+        }
+
+        /* ===== MUSIC PLAYER ===== */
+        .music-player {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--bg-card);
+            border-radius: 60px;
+            padding: 12px 20px;
+            box-shadow: var(--shadow-hover);
+            z-index: 1000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-light);
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3) translate(100px, 100px); }
+            50% { opacity: 1; transform: scale(1.05) translate(-5px, -5px); }
+            100% { opacity: 1; transform: scale(1) translate(0, 0); }
+        }
+
+        .music-player:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .music-player i {
+            animation: musicNote 1s ease-in-out infinite;
+        }
+
+        @keyframes musicNote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 48px 20px 56px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: linear-gradient(to top, var(--bg-primary), transparent);
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.9s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TOAST ===== */
+        .toast-message {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+            background: rgba(44, 37, 32, 0.9);
+        }
+
+        /* ===== LOADER ===== */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease;
+        }
+
+        .loader-rings {
+            display: flex;
+            gap: 15px;
+        }
+
+        .loader-rings span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: loaderBounce 1.4s ease-in-out infinite;
+        }
+
+        .loader-rings span:nth-child(1) { animation-delay: 0s; }
+        .loader-rings span:nth-child(2) { animation-delay: 0.2s; }
+        .loader-rings span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes loaderBounce {
+            0%, 80%, 100% { transform: scale(0.5); opacity: 0.3; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+    <div class="loader-rings">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="music-player" id="musicToggle" aria-label="Включить фоновую музыку" role="button" tabindex="0">
+    <i class="fas fa-music" style="color: var(--accent); font-size: 1.2rem;"></i>
+    <span style="font-size: 0.8rem; font-weight: 500;">Включить музыку</span>
+</div>
+<audio id="bgMusic" loop preload="none">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<main>
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-icon">✦ ✦ ✦</div>
+            <div class="hero-sub">heartfelt invitation</div>
+            <h1 class="hero-names">Сергей & Бек-Айым</h1>
+            <div class="hero-date">15 августа 2026</div>
+            <p style="margin: 28px 0 36px; font-size: 1.1rem; color: var(--text-secondary); max-width: 560px; margin-left: auto; margin-right: auto;">С радостью приглашаем вас разделить с нами этот особенный день.</p>
+            <a href="#rsvp" class="btn btn-primary" aria-label="Перейти к подтверждению присутствия">Подтвердить присутствие</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- COUNTDOWN SECTION -->
+        <section id="countdown">
+            <h2 class="section-title fade-up">До нашей свадьбы</h2>
+            <div class="countdown-grid fade-up" id="timer">
+                <div class="countdown-card" style="--i: 1"><div class="countdown-number" id="days">00</div><div>Дней</div></div>
+                <div class="countdown-card" style="--i: 2"><div class="countdown-number" id="hours">00</div><div>Часов</div></div>
+                <div class="countdown-card" style="--i: 3"><div class="countdown-number" id="minutes">00</div><div>Минут</div></div>
+                <div class="countdown-card" style="--i: 4"><div class="countdown-number" id="seconds">00</div><div>Секунд</div></div>
+            </div>
+        </section>
+
+        <!-- WEDDING TIMELINE -->
+        <section>
+            <h2 class="section-title fade-up">Свадебный календарь</h2>
+            <div class="timeline fade-up">
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-ring"></i></div><h3>ЗАГС</h3><p>Церемония<br>12:00 (уточняется)</p></div>
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-champagne-glasses"></i></div><h3>Прогулка / Фуршет</h3><p>14:00 – 17:00</p></div>
+                <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-utensils"></i></div><h3>Банкет</h3><p>Ресторан «Тополёк»<br>с 18:00</p></div>
+            </div>
+        </section>
+
+        <!-- LOCATION + DRESS CODE -->
+        <section>
+            <h2 class="section-title fade-up">Место и дресс-код</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-location-dot" style="font-size: 2rem; color: var(--accent); margin-bottom: 20px; display: inline-block;"></i>
+                    <h3 style="margin: 12px 0 8px;">Ресторан «Тополёк»</h3>
+                    <p><strong>Улица Элебесова, 183/1, Бишкек</strong></p>
+                    <div class="copy-address" id="copyAddressBtn" aria-label="Скопировать адрес" role="button" tabindex="0"><i class="far fa-copy"></i> Скопировать адрес</div>
+                    <iframe class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=74.608%2C42.872%2C74.614%2C42.877&layer=mapnik&marker=42.8745%2C74.6106" allowfullscreen loading="lazy" title="Карта ресторана Тополёк" style="width:100%; height:260px; border-radius:20px; border:0; margin-top:24px;"></iframe>
+                </div>
+
+                <!-- DRESS CODE -->
+                <div class="info-card">
+                    <i class="fas fa-palette" style="font-size: 2rem; color: var(--accent); margin-bottom: 20px; display: inline-block;"></i>
+                    <div class="dress-card" style="padding: 0; box-shadow: none; background: transparent;">
+                        <h3 style="font-size: 1.9rem; margin-bottom: 20px;">Dress code</h3>
+                        <p style="color: var(--text-secondary);">Полуформальный стиль. Просим избегать белого, чёрного и неоновых оттенков. Приветствуются пастельные тона, элегантность и комфорт.</p>
+                        
+                        <div class="dress-palette">
+                            <div class="color-circle" style="background: #F5E6D3;" title="Светлый беж"></div>
+                            <div class="color-circle" style="background: #F1E1C0;" title="Шампань"></div>
+                            <div class="color-circle" style="background: #D8C3A5;" title="Пыльная роза"></div>
+                            <div class="color-circle" style="background: #A78E6F;" title="Какао с молоком"></div>
+                            <div class="color-circle" style="background: #8B6B4A;" title="Кофе с молоком"></div>
+                        </div>
+                        
+                        <p style="margin: 12px 0 8px;">✨ Ориентируйтесь на палитру — будем рады вашему образу! ✨</p>
+                        
+                        <div class="rule-block" style="background: #FEF3EB; border-radius: 24px; padding: 18px; margin: 28px 0 24px;">
+                            <i class="fas fa-child" style="margin-right: 6px;"></i> 🚫 <i class="fas fa-ban"></i>
+                            <strong style="display: block; margin: 8px 0 4px;">Взрослая свадьба (18+)</strong>
+                            <span>Пожалуйста, без детей. Спасибо за понимание!</span>
+                        </div>
+                        
+                        <div class="style-hints" style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
+                            <span><i class="fas fa-tshirt"></i> Мужчинам: earthy-tone suit</span>
+                            <span><i class="fas fa-female"></i> Женщинам: warm-tone dress / suit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP SECTION -->
+        <section id="rsvp">
+            <h2 class="section-title fade-up">Подтвердите присутствие</h2>
+            
+            <div class="no-kids-notice fade-up">
+                <i class="fas fa-heart" style="color: var(--accent); margin-right: 8px;"></i>
+                <strong>Уважаемые гости</strong><br>
+                Наше торжество — <strong>взрослое мероприятие (18+)</strong>. Пожалуйста, с пониманием отнеситесь к формату без детей.
+            </div>
+            
+            <p style="text-align: center; color: var(--text-secondary); max-width: 580px; margin: 0 auto 20px;" class="fade-up">Нажмите на удобный способ. Откроется письмо или чат с готовым текстом — достаточно отправить.</p>
+            
+            <div class="rsvp-buttons fade-up">
+                <a href="#" id="emailLink" class="rsvp-card" aria-label="Подтвердить по email">
+                    <div class="rsvp-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="rsvp-title" style="font-size: 1.6rem; font-weight: 500;">По Email</div>
+                    <div class="rsvp-desc">Откроется ваша почта</div>
+                    <span class="rsvp-hint" style="font-size: 0.75rem; background: #FEF1E6; padding: 6px 14px; border-radius: 60px; display: inline-block; margin-top: 12px;"><i class="fas fa-pen-alt"></i> Текст уже готов</span>
+                </a>
+                
+                <a href="https://t.me/poseal_7?text=Привет!%20Подтверждаю%20присутствие%20на%20свадьбе%20Сергея%20и%20Бек-Айым%2015%20августа%20✨" target="_blank" class="rsvp-card" aria-label="Подтвердить в Telegram" rel="noopener noreferrer">
+                    <div class="rsvp-icon"><i class="fab fa-telegram-plane"></i></div>
+                    <div class="rsvp-title" style="font-size: 1.6rem; font-weight: 500;">Telegram</div>
+                    <div class="rsvp-desc">Написать @poseal_7</div>
+                    <span class="rsvp-hint" style="font-size: 0.75rem; background: #FEF1E6; padding: 6px 14px; border-radius: 60px; display: inline-block; margin-top: 12px;"><i class="fas fa-check-circle"></i> Просто отправьте</span>
+                </a>
+            </div>
+            <p style="text-align: center; font-size: 0.8rem; margin-top: 48px; color: var(--text-secondary);" class="fade-up">
+                <i class="fas fa-heart" style="color: var(--accent);"></i> Заранее спасибо за ответ! <i class="fas fa-heart" style="color: var(--accent);"></i>
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p style="font-size: 1rem; font-family: 'Playfair Display', serif;">С любовью, Сергей и Бек-Айым</p>
+        <p style="margin-top: 12px;">15 августа 2026 • Бишкек, ресторан «Тополёк», Элебесова 183/1</p>
+        <p style="margin-top: 14px; font-size: 0.75rem; letter-spacing: 1px;">18+ • Мероприятие без детей</p>
+    </footer>
+</main>
+
+<div id="toast" class="toast-message">Адрес скопирован</div>
+
+<script>
+    // ==================== LOADER ====================
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('pageLoader');
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 600);
+        }, 800);
+    });
+
+    // ==================== FLOATING HEARTS ====================
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.innerHTML = ['❤️', '🧡', '💛', '🤍', '💖', '✨'][Math.floor(Math.random() * 6)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 16 + 12) + 'px';
+        heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        heart.style.animationDelay = (Math.random() * 5) + 's';
+        document.getElementById('floatingHearts').appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 1800);
+
+    // ==================== EMAIL SETUP ====================
+    let emailRecipient = "ваш-email@example.com";
+    const emailSubject = encodeURIComponent("Подтверждение на свадьбу Сергея и Бек-Айым");
+    const emailBody = encodeURIComponent("Привет! Подтверждаю своё присутствие на свадьбе 15 августа 2026 года. С удовольствием приду.");
+    
+    const emailLink = document.getElementById('emailLink');
+    if (emailLink) {
+        emailLink.href = `mailto:${emailRecipient}?subject=${emailSubject}&body=${emailBody}`;
+        if (emailRecipient === "ваш-email@example.com") {
+            emailLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("⚠️ Пожалуйста, замените 'ваш-email@example.com' на свой реальный email в переменной emailRecipient (в блоке скрипта).");
+            });
+        }
+    }
+
+    // ==================== COUNTDOWN ====================
+    function updateTimer() {
+        const wedding = new Date(2026, 7, 15, 0, 0, 0);
+        const now = new Date();
+        const diff = wedding - now;
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = mins < 10 ? '0' + mins : mins;
+        document.getElementById('seconds').innerText = secs < 10 ? '0' + secs : secs;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // ==================== COPY ADDRESS ====================
+    const copyBtn = document.getElementById('copyAddressBtn');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+    
+    copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText('Улица Элебесова, 183/1, Бишкек, ресторан "Тополёк"');
+        toast.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 2000);
+    });
+
+    // ==================== MUSIC PLAYER ====================
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+    
+    function updateMusicUI() {
+        if (isPlaying) {
+            toggleBtn.innerHTML = '<i class="fas fa-pause" style="color: var(--accent); font-size: 1.2rem;"></i> <span style="font-size:0.8rem; font-weight:500;">Выключить музыку</span>';
+        } else {
+            toggleBtn.innerHTML = '<i class="fas fa-music" style="color: var(--accent); font-size: 1.2rem;"></i> <span style="font-size:0.8rem; font-weight:500;">Включить музыку</span>';
+        }
+    }
+    
+    toggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+            music.pause();
+            isPlaying = false;
+            updateMusicUI();
+        } else {
+            music.play().catch(e => console.log("Audio play blocked"));
+            isPlaying = true;
+            updateMusicUI();
+        }
+    });
+
+    // ==================== SCROLL REVEAL ====================
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -30px 0px" };
+    
+    const appearOnScroll = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                appearOnScroll.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+    
+    fadeElements.forEach(el => appearOnScroll.observe(el));
+    
+    // ==================== SMOOTH SCROLL ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
